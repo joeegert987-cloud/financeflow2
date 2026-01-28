@@ -1,0 +1,195 @@
+/* ================================
+   GLOBAL THEME VARIABLES
+================================ */
+:root {
+  --gold: #d4af37;
+  --gold-light: #f5e6b3;
+  --dark-bg: #0f0f0f;
+  --card-bg: #1a1a1a;
+  --card-bg-2: #141414;
+  --text-light: #ffffff;
+  --text-muted: #aaaaaa;
+  --income-green: #2ecc71;
+  --expense-red: #e74c3c;
+  --radius: 12px;
+  --shadow: 0 0 12px rgba(212, 175, 55, 0.15);
+  --transition: 0.25s ease;
+}
+
+/* ================================
+   GLOBAL RESET
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-color: var(--dark-bg);
+  color: var(--text-light);
+  display: flex;
+}
+
+/* ================================
+   SIDEBAR
+================================ */
+.sidebar {
+  width: 240px;
+  height: 100vh;
+  background-color: var(--card-bg);
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #222;
+}
+
+.sidebar h1 {
+  color: var(--gold);
+  font-size: 26px;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+}
+
+.sidebar a {
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 17px;
+  padding: 12px 10px;
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+
+.sidebar a:hover {
+  background-color: var(--gold);
+  color: var(--dark-bg);
+}
+
+.sidebar .logout {
+  margin-top: auto;
+  opacity: 0.8;
+}
+
+/* ================================
+   MAIN CONTENT
+================================ */
+.main-content {
+  flex: 1;
+  padding: 40px;
+}
+
+.page-title {
+  font-size: 32px;
+  color: var(--gold);
+  margin-bottom: 25px;
+}
+
+/* ================================
+   CARDS
+================================ */
+.card {
+  background-color: var(--card-bg);
+  padding: 25px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 25px;
+}
+
+.card h2 {
+  color: var(--gold);
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+.button {
+  background-color: transparent;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  padding: 12px 22px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 16px;
+  margin-right: 10px;
+  transition: var(--transition);
+}
+
+.button:hover {
+  background-color: var(--gold);
+  color: var(--dark-bg);
+}
+
+/* ================================
+   TRANSACTION LIST
+================================ */
+.transaction-list {
+  margin-top: 10px;
+}
+
+.transaction {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #333;
+  font-size: 16px;
+}
+
+.transaction.income {
+  color: var(--income-green);
+}
+
+.transaction.expense {
+  color: var(--expense-red);
+}
+
+/* ================================
+   FORMS (Login, Signup, Add Transaction)
+================================ */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input, select {
+  padding: 12px;
+  border-radius: var(--radius);
+  border: 1px solid #333;
+  background-color: var(--card-bg-2);
+  color: var(--text-light);
+  font-size: 16px;
+}
+
+input:focus, select:focus {
+  outline: 2px solid var(--gold);
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 180px;
+  }
+}
+
+@media (max-width: 700px) {
+  body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 20px;
+  }
+}

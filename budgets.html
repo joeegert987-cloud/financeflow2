@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Budgets – FinanceFlow</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="budgets.js"></script>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h1>FinanceFlow</h1>
+
+    <a href="dashboard.html">Dashboard</a>
+    <a href="accounts.html">Accounts</a>
+    <a href="transactions.html">Transactions</a>
+    <a href="budgets.html">Budgets</a>
+    <a href="settings.html">Settings</a>
+
+    <a class="logout" href="login.html">Log out</a>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <h1 class="page-title">Budgets</h1>
+
+    <!-- MONTHLY SUMMARY CARD -->
+    <div class="card">
+      <h2>Monthly Summary</h2>
+
+      <p style="margin-top: 10px; font-size: 18px;">
+        <strong>Total Budgeted:</strong> 
+        <span id="totalBudgeted" style="color: var(--gold);">$0.00</span>
+      </p>
+
+      <p style="margin-top: 5px; font-size: 18px;">
+        <strong>Total Spent:</strong> 
+        <span id="totalSpent" style="color: var(--expense-red);">$0.00</span>
+      </p>
+
+      <p style="margin-top: 5px; font-size: 18px;">
+        <strong>Remaining:</strong> 
+        <span id="remainingBudget" style="color: var(--income-green);">$0.00</span>
+      </p>
+    </div>
+
+    <!-- CATEGORY BUDGETS -->
+    <div class="card">
+      <h2>Category Budgets</h2>
+
+      <div id="categoryBudgets" class="transaction-list">
+        <!-- JS will inject category budgets here -->
+      </div>
+    </div>
+
+    <!-- ADD BUDGET BUTTON -->
+    <button class="button" onclick="openAddBudget()">Add Budget</button>
+
+  </div>
+
+</body>
+</html>

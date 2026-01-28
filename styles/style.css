@@ -1,0 +1,456 @@
+/* -----------------------------------------------------
+   FinanceFlow — Friendly Luxury Dark Theme (Rewritten)
+   Clean, premium, scalable, production-ready
+----------------------------------------------------- */
+
+/* ---------- Theme Variables ---------- */
+:root {
+  /* Colors */
+  --bg: #050608;
+  --bg-elevated: #0d0f15;
+  --card: #141622;
+  --card-soft: #181b28;
+
+  --text: #f9fafb;
+  --text-dim: #a4a7b3;
+
+  --border: #242738;
+  --border-subtle: #1a1d2a;
+
+  --gold: #f5c85c;
+  --gold-soft: rgba(245, 200, 92, 0.14);
+
+  --green: #4ade80;
+  --red: #fb7171;
+
+  --accent: #4f46e5;
+  --accent-soft: rgba(79, 70, 229, 0.16);
+
+  /* Radius */
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+
+  /* Spacing */
+  --space-xl: 28px;
+  --space-lg: 20px;
+  --space-md: 14px;
+  --space-sm: 10px;
+
+  /* Shadows */
+  --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.45);
+
+  /* Font */
+  --font: "Inter", system-ui, sans-serif;
+}
+
+/* ---------- Global Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  background: radial-gradient(circle at top, #111321 0, #050608 55%);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* -----------------------------------------------------
+   Layout
+----------------------------------------------------- */
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding: var(--space-xl);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* -----------------------------------------------------
+   Sidebar
+----------------------------------------------------- */
+
+.sidebar {
+  width: 240px;
+  background: linear-gradient(180deg, #111321, #060712);
+  border-right: 1px solid var(--border-subtle);
+  padding: var(--space-xl) var(--space-lg);
+  box-shadow: 10px 0 40px rgba(0, 0, 0, 0.55);
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: radial-gradient(circle at top left, var(--gold-soft), transparent 55%);
+  border: 1px solid rgba(245, 200, 92, 0.3);
+  margin-bottom: var(--space-xl);
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-links a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: var(--radius-md);
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 13px;
+  border: 1px solid transparent;
+  transition: 0.18s ease;
+}
+
+.nav-links a::before {
+  content: "•";
+  font-size: 16px;
+  color: var(--border);
+}
+
+.nav-links a:hover {
+  background: rgba(255, 255, 255, 0.02);
+  border-color: var(--border);
+  color: var(--text);
+  transform: translateX(1px);
+}
+
+/* -----------------------------------------------------
+   Dashboard
+----------------------------------------------------- */
+
+.dashboard-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-md);
+}
+
+.dashboard-title {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.logout-button {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(10, 12, 20, 0.9);
+  color: var(--text-dim);
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.18s ease;
+}
+
+.logout-button:hover {
+  background: rgba(251, 113, 133, 0.09);
+  border-color: rgba(251, 113, 133, 0.7);
+  color: #fecaca;
+  transform: translateY(-1px);
+}
+
+/* -----------------------------------------------------
+   Metric Cards
+----------------------------------------------------- */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--space-lg);
+}
+
+.metric-card {
+  background: radial-gradient(circle at top left, #202338, #121522);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.metric-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(245, 200, 92, 0.08), transparent 55%);
+  opacity: 0;
+  transition: 0.2s ease;
+}
+
+.metric-card:hover::after {
+  opacity: 1;
+}
+
+.metric-card h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+.metric-value {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.metric-subtext {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+/* -----------------------------------------------------
+   Section Cards
+----------------------------------------------------- */
+
+.section-card {
+  background: var(--card-soft);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.42);
+}
+
+.section-card h3 {
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+/* -----------------------------------------------------
+   Transaction Form
+----------------------------------------------------- */
+
+.transaction-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.transaction-form input,
+.transaction-form select {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: 14px;
+  min-width: 120px;
+}
+
+.transaction-form input:focus,
+.transaction-form select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-soft);
+}
+
+.transaction-form button {
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  background: var(--accent);
+  color: #050608;
+  transition: 0.18s ease;
+}
+
+.transaction-form button:hover {
+  background: #6366f1;
+  box-shadow: 0 10px 25px rgba(79, 70, 229, 0.35);
+  transform: translateY(-1px);
+}
+
+.transaction-form button.expense {
+  background: #fb7185;
+}
+
+.transaction-form button.expense:hover {
+  background: #f97373;
+  box-shadow: 0 10px 25px rgba(248, 113, 113, 0.35);
+}
+
+/* -----------------------------------------------------
+   History
+----------------------------------------------------- */
+
+.history-card {
+  background: var(--card-soft);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+}
+
+.history-card h3 {
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+
+.history-list {
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.history-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+.history-item {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-item.income {
+  color: var(--green);
+}
+
+.history-item.expense {
+  color: var(--red);
+}
+
+/* -----------------------------------------------------
+   Search
+----------------------------------------------------- */
+
+.search-bar {
+  margin-bottom: var(--space-lg);
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.search-bar input::placeholder {
+  color: var(--text-dim);
+}
+
+.search-bar input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-soft);
+}
+
+.search-results {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.search-results h3 {
+  margin-bottom: 10px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+}
+
+.search-results li {
+  font-size: 13px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.search-results li:last-child {
+  border-bottom: none;
+}
+
+/* -----------------------------------------------------
+   HR Divider
+----------------------------------------------------- */
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: var(--space-lg) 0;
+  opacity: 0.6;
+}
+
+/* -----------------------------------------------------
+   Responsive
+----------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .app-shell {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: var(--space-lg);
+  }
+
+  .main-content {
+    padding: var(--space-lg);
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .transaction-form {
+    flex-direction: column;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

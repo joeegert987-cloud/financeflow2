@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Transactions – FinanceFlow</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="transactions.js"></script>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h1>FinanceFlow</h1>
+
+    <a href="dashboard.html">Dashboard</a>
+    <a href="accounts.html">Accounts</a>
+    <a href="transactions.html">Transactions</a>
+    <a href="settings.html">Settings</a>
+
+    <a class="logout" href="login.html">Log out</a>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <h1 class="page-title">Transactions</h1>
+
+    <!-- ADD TRANSACTION BUTTONS -->
+    <button class="button" onclick="window.location.href='add.html'">Add Income</button>
+    <button class="button" onclick="window.location.href='subtract.html'">Add Expense</button>
+
+    <!-- TRANSACTION LIST CARD -->
+    <div class="card">
+      <h2>All Transactions</h2>
+
+      <div id="historyList" class="transaction-list">
+        <!-- JS will inject transactions here -->
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

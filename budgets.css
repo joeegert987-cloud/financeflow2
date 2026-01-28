@@ -1,0 +1,190 @@
+/* ------------------------------------------------------
+   FinanceFlow — Budgets Page (Soft Premium Gold Theme)
+------------------------------------------------------- */
+
+/* ---------- Root Variables ---------- */
+:root {
+  --bg: #0f0f0f;
+  --bg-light: #1a1a1a;
+  --card: #151515;
+  --text: #f5f5f5;
+  --text-muted: #b8b8b8;
+  --gold: #d4af37;
+  --gold-soft: rgba(212, 175, 55, 0.25);
+  --radius: 14px;
+  --transition: 0.25s ease;
+}
+
+/* ---------- Page Layout ---------- */
+.budgets-container {
+  padding: 30px;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.budgets-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.budgets-title {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* ---------- Add Budget Button ---------- */
+#addBudgetBtn {
+  background: var(--gold);
+  color: #000;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+#addBudgetBtn:hover {
+  background: #f1d67a;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px var(--gold-soft);
+}
+
+#addBudgetBtn:active {
+  transform: scale(0.97);
+  box-shadow: 0 0 0 4px var(--gold-soft);
+}
+
+/* ---------- Summary Section ---------- */
+.budget-summary {
+  background: var(--card);
+  padding: 22px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.05);
+  margin-bottom: 25px;
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.summary-item {
+  background: #111;
+  padding: 16px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.05);
+  text-align: center;
+  transition: var(--transition);
+}
+
+.summary-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-soft);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+}
+
+.summary-value {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--gold);
+  margin-top: 6px;
+}
+
+/* ---------- Budget Cards ---------- */
+.budget-card {
+  background: var(--card);
+  padding: 20px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.05);
+  margin-bottom: 18px;
+  transition: var(--transition);
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+.budget-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px var(--gold-soft);
+  border-color: var(--gold-soft);
+}
+
+/* ---------- Progress Bar ---------- */
+.budget-progress {
+  width: 100%;
+  height: 14px;
+  background: #111;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  margin-top: 10px;
+}
+
+.budget-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--gold);
+  box-shadow: 0 0 12px var(--gold-soft);
+  transition: width 0.6s ease;
+}
+
+/* ---------- Shimmer on Budget Amount ---------- */
+.budget-amount {
+  background: linear-gradient(to right, var(--gold), #f1d67a);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 2s infinite linear;
+  background-size: 200% auto;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ---------- Edit/Delete Buttons ---------- */
+.budget-actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+}
+
+.budget-actions button {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.budget-actions button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px var(--gold-soft);
+}
+
+.edit-btn {
+  background: var(--gold);
+  color: #000;
+}
+
+.delete-btn {
+  background: #b00020;
+  color: #fff;
+}
+
+.budget-actions button:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Fade Animations ---------- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FinanceFlow Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="dashboard.js"></script>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h1>FinanceFlow</h1>
+
+    <a href="dashboard.html">Dashboard</a>
+    <a href="accounts.html">Accounts</a>
+    <a href="transactions.html">Transactions</a>
+    <a href="settings.html">Settings</a>
+
+    <a class="logout" href="login.html">Log out</a>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <h1 class="page-title">Dashboard</h1>
+
+    <!-- BALANCE CARD -->
+    <div class="card">
+      <h2>Balance</h2>
+      <p id="balance" style="font-size: 32px; color: var(--gold); margin-top: 10px;">
+        $0.00
+      </p>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <button class="button" onclick="window.location.href='add.html'">Add Income</button>
+    <button class="button" onclick="window.location.href='subtract.html'">Add Expense</button>
+
+    <!-- TRANSACTION HISTORY -->
+    <div class="card">
+      <h2>Transaction History</h2>
+
+      <div id="historyList" class="transaction-list">
+        <!-- Transactions will be injected here by dashboard.js -->
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
